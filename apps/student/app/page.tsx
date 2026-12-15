@@ -1867,28 +1867,21 @@ function StudentHomeContent() {
             </div>
 
             {/* RIGHT COLUMN (5 COLS): STUDENT PORTAL AUTHENTICATION CARD (3D CARD FLIP) */}
-            <div className="lg:col-span-5 order-1 lg:order-2" style={{ perspective: "1400px" }}>
+            <div className="lg:col-span-5 order-1 lg:order-2 auth-flip-perspective">
               <div
-                className="relative transition-transform duration-700 ease-in-out"
-                style={{
-                  transformStyle: "preserve-3d",
-                  transform: activeTab === "register" ? "rotateY(180deg)" : "rotateY(0deg)",
-                }}
+                className={`relative transition-transform duration-700 ease-in-out ${
+                  activeTab === "register" ? "auth-flip-stage-flipped" : "auth-flip-stage"
+                }`}
               >
                 {/* -------------------------------------------------------------
                     FRONT FACE: SIGN IN (0deg)
                     ------------------------------------------------------------- */}
                 <div
-                  className={`w-full bg-white border border-slate-200 shadow-lg rounded-2xl overflow-hidden ${
+                  className={`w-full bg-white border border-slate-200 shadow-lg rounded-2xl overflow-hidden auth-flip-front ${
                     activeTab === "signin"
                       ? "relative z-10 pointer-events-auto"
                       : "absolute inset-x-0 top-0 z-0 pointer-events-none select-none"
                   }`}
-                  style={{
-                    backfaceVisibility: "hidden",
-                    WebkitBackfaceVisibility: "hidden",
-                    transform: "rotateY(0deg)",
-                  }}
                   inert={activeTab !== "signin" ? true : undefined}
                 >
                   <div>
@@ -2171,16 +2164,11 @@ function StudentHomeContent() {
                     BACK FACE: CREATE ACCOUNT (180deg)
                     ------------------------------------------------------------- */}
                 <div
-                  className={`w-full bg-white border border-slate-200 shadow-lg rounded-2xl overflow-hidden ${
+                  className={`w-full bg-white border border-slate-200 shadow-lg rounded-2xl overflow-hidden auth-flip-back ${
                     activeTab === "register"
                       ? "relative z-10 pointer-events-auto"
                       : "absolute inset-x-0 top-0 z-0 pointer-events-none select-none"
                   }`}
-                  style={{
-                    backfaceVisibility: "hidden",
-                    WebkitBackfaceVisibility: "hidden",
-                    transform: "rotateY(180deg)",
-                  }}
                   inert={activeTab !== "register" ? true : undefined}
                 >
                   <div>

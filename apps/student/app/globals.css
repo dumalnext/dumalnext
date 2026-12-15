@@ -518,3 +518,44 @@ select:disabled,
   -ms-overflow-style: none !important;
   scrollbar-width: none !important;
 }
+
+/* Strict CSP-safe utilities (avoiding inline SSR style attributes) */
+.auth-flip-perspective {
+  perspective: 1400px;
+}
+
+.auth-flip-stage {
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+}
+
+.auth-flip-stage-flipped {
+  transform-style: preserve-3d;
+  transform: rotateY(180deg);
+}
+
+.auth-flip-front {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg);
+}
+
+.auth-flip-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+.drawer-overlay-full {
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+.drawer-scroll-body {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.drawer-safe-footer {
+  padding-bottom: max(0.625rem, calc(env(safe-area-inset-bottom, 0px) + 0.35rem));
+}

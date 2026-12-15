@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 import { TeacherAuthProvider } from "@/lib/auth/authContext";
 import TeacherHeaderNav from "@/components/TeacherHeaderNav";
@@ -26,11 +27,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function TeacherLayout({
+export default async function TeacherLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const nonce = (await headers()).get("x-nonce") || undefined;
   return (
     <html lang="en" className="h-full">
       <head>
@@ -38,6 +40,7 @@ export default function TeacherLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="theme-color" content="#002060" />
                             <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `
               (function() {

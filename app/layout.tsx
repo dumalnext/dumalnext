@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 import TransportSecurityBanner from "@/components/TransportSecurityBanner";
 
@@ -18,11 +19,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const nonce = (await headers()).get("x-nonce") || undefined;
   return (
     <html lang="en" className="h-full">
       <head>
@@ -30,6 +32,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="theme-color" content="#002060" />
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -51,6 +54,7 @@ export default function RootLayout({
           }}
         />
                             <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `
               (function() {

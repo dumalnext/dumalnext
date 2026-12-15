@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -33,11 +34,12 @@ import StudentProviders from "@/components/providers/StudentProviders";
 import StudentHeaderNav from "@/components/layout/StudentHeaderNav";
 import TransportSecurityBanner from "@/components/TransportSecurityBanner";
 
-export default function StudentLayout({
+export default async function StudentLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const nonce = (await headers()).get("x-nonce") || undefined;
   return (
     <html lang="en" className="h-full">
       <head>
@@ -45,6 +47,7 @@ export default function StudentLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="theme-color" content="#002060" />
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -69,6 +72,7 @@ export default function StudentLayout({
           }}
         />
                             <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `
               (function() {

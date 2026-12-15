@@ -539,7 +539,7 @@ export default function StudentHeaderNav({ children }: StudentHeaderNavProps = {
       {/* 3. Sub-Navigation Tabs Bar (Hidden on mobile/tablet - accessible via Hamburger Menu) */}
       {user && (
         <div className="hidden lg:block bg-slate-50 border-t border-slate-200 px-3 sm:px-6 lg:px-8 text-slate-800 shadow-2xs">
-          <div className="max-w-7xl mx-auto flex items-center overflow-x-auto overflow-y-hidden no-scrollbar scroll-smooth whitespace-nowrap gap-1 sm:gap-1.5 text-xs font-bold tracking-wide pt-1.5 sm:pt-2 touch-pan-x" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
+          <div className="max-w-7xl mx-auto flex items-center overflow-x-auto overflow-y-hidden no-scrollbar scroll-smooth whitespace-nowrap gap-1 sm:gap-1.5 text-xs font-bold tracking-wide pt-1.5 sm:pt-2 touch-pan-x">
             <Link
               href="/"
               className={`py-2.5 sm:py-3 px-3.5 sm:px-4 shrink-0 border-t-2 border-x-2 transition-all rounded-t-xl flex items-center gap-2 ${
@@ -629,18 +629,9 @@ export default function StudentHeaderNav({ children }: StudentHeaderNavProps = {
 
       {/* Slide-over Drawer / Collapsible Menu Overlay (Left Side Drawer) */}
       <div
-        className={`fixed inset-0 w-full z-50 flex justify-start overflow-hidden transition-opacity duration-300 ease-in-out ${
+        className={`fixed inset-0 w-full z-50 flex justify-start overflow-hidden transition-opacity duration-300 ease-in-out drawer-overlay-full ${
           isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          height: "100dvh",
-          maxHeight: "100dvh",
-        }}
         aria-hidden={!isMenuOpen}
       >
         {/* Semi-transparent Backdrop overlay (Click to dismiss) */}
@@ -653,14 +644,9 @@ export default function StudentHeaderNav({ children }: StudentHeaderNavProps = {
         {/* Sliding Drawer Container with Strict Dynamic Viewport Height */}
         <div
           ref={menuRef}
-          className={`relative z-10 w-full max-w-sm sm:max-w-md bg-white shadow-2xl border-r-4 border-[#002060] rounded-r-[4px] flex flex-col h-[100dvh] max-h-[100dvh] overflow-hidden transform transition-transform duration-300 ease-in-out will-change-transform ${
+          className={`relative z-10 w-full max-w-sm sm:max-w-md bg-white shadow-2xl border-r-4 border-[#002060] rounded-r-[4px] flex flex-col h-[100dvh] max-h-[100dvh] min-h-0 overflow-hidden transform transition-transform duration-300 ease-in-out will-change-transform ${
             isMenuOpen ? "translate-x-0" : "-translate-x-full"
           }`}
-          style={{
-            height: "100dvh",
-            maxHeight: "100dvh",
-            minHeight: 0,
-          }}
         >
           {/* Unified Executive Drawer Header (Pinned at Top) */}
           <div className="shrink-0 bg-gradient-to-br from-[#002060] via-[#002670] to-[#0a1936] text-white border-b border-blue-900 z-10">
@@ -844,13 +830,7 @@ export default function StudentHeaderNav({ children }: StudentHeaderNavProps = {
           )}
 
           {/* Drawer Scrollable Body (Middle) */}
-          <div
-            className="flex-1 overflow-y-auto overscroll-contain min-h-0 touch-pan-y bg-slate-50/50 p-3.5 space-y-4"
-            style={{
-              WebkitOverflowScrolling: "touch",
-              overscrollBehavior: "contain",
-            }}
-          >
+          <div className="flex-1 overflow-y-auto overscroll-contain min-h-0 touch-pan-y bg-slate-50/50 p-3.5 space-y-4 drawer-scroll-body">
             {/* 1. Primary Portal Navigation List */}
             <div className="space-y-1.5">
               <span className="text-xs font-bold text-slate-500 block px-1">
@@ -1062,12 +1042,7 @@ export default function StudentHeaderNav({ children }: StudentHeaderNavProps = {
           </div>
 
           {/* Drawer Pinned Footer */}
-          <div
-            className="shrink-0 w-full px-4 py-2.5 border-t border-slate-200 bg-white z-10"
-            style={{
-              paddingBottom: "max(0.625rem, calc(env(safe-area-inset-bottom, 0px) + 0.35rem))",
-            }}
-          >
+          <div className="shrink-0 w-full px-4 py-2.5 border-t border-slate-200 bg-white z-10 drawer-safe-footer">
             {!user && (
               <Link
                 href="/?tab=signin"
