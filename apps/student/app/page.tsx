@@ -2152,6 +2152,16 @@ function StudentHomeContent() {
                           </button>
                         </p>
                       </div>
+
+                      <div className="mt-3 p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-2 text-[11px] text-slate-600 leading-relaxed">
+                        <svg className="w-4 h-4 text-[#002060] shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                        <div>
+                          <span className="font-bold text-slate-800 block">Encrypted HTTPS/TLS Connection</span>
+                          <span>Check for https:// in your address bar before signing in, and always sign out when using a school lab or shared device.</span>
+                        </div>
+                      </div>
                     </div>
                     </div>
                   </div>

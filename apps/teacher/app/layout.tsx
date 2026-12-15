@@ -3,6 +3,7 @@ import "./globals.css";
 import { TeacherAuthProvider } from "@/lib/auth/authContext";
 import TeacherHeaderNav from "@/components/TeacherHeaderNav";
 import SessionTimeoutModal from "@/components/SessionTimeoutModal";
+import TransportSecurityBanner from "@/components/TransportSecurityBanner";
 
 export const metadata: Metadata = {
   title: "Teacher Portal | Dumalneg National High School",
@@ -50,6 +51,7 @@ export default function TeacherLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+        <TransportSecurityBanner />
         <TeacherAuthProvider>
           <TeacherHeaderNav />
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import TransportSecurityBanner from "@/components/TransportSecurityBanner";
 
 export const metadata: Metadata = {
   title: "Dumal-NEXT | Dumalneg National High School",
@@ -63,6 +64,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+        <TransportSecurityBanner />
         {/* DepEd & DNHS Institutional Banner */}
         <header className="bg-gradient-to-r from-[#002060] via-[#002b80] to-[#0a1936] border-t-4 border-t-amber-400 border-b border-[#001744] px-6 py-4 shadow-md text-white">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">

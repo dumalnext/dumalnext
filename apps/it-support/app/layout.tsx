@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import TransportSecurityBanner from "@/components/TransportSecurityBanner";
 
 export const metadata: Metadata = {
   title: "IT Support Portal | Dumalneg National High School",
@@ -54,6 +55,7 @@ export default function ITSupportLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-slate-100 text-slate-900 font-sans antialiased">
+        <TransportSecurityBanner />
         {children}
       </body>
     </html>

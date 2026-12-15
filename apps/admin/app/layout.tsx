@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AdminAuthProvider } from "@/lib/auth/authContext";
 import SessionTimeoutModal from "@/components/SessionTimeoutModal";
+import TransportSecurityBanner from "@/components/TransportSecurityBanner";
 
 export const metadata: Metadata = {
   title: "School Administrator Portal | Dumalneg National High School",
@@ -56,6 +57,7 @@ export default function AdminLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
+        <TransportSecurityBanner />
         <AdminAuthProvider>
           <div className="flex-1 flex flex-col">
             {children}

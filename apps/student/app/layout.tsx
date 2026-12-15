@@ -31,6 +31,7 @@ export const viewport: Viewport = {
 
 import StudentProviders from "@/components/providers/StudentProviders";
 import StudentHeaderNav from "@/components/layout/StudentHeaderNav";
+import TransportSecurityBanner from "@/components/TransportSecurityBanner";
 
 export default function StudentLayout({
   children,
@@ -81,6 +82,7 @@ export default function StudentLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 overflow-x-hidden antialiased">
+        <TransportSecurityBanner />
         <StudentProviders>
           {/* DepEd & DNHS Official Student Portal Header Navigation */}
           <StudentHeaderNav />
